@@ -249,7 +249,7 @@
               
               <li class="d-flex align-items-center mb-3">
                 <i class="fa-solid fa-phone info-icon me-3"></i>
-                <div><strong>+91 99664 71714</strong></div>
+                <div><strong>+91 9688887888</strong></div>
               </li>
               
               <li class="d-flex align-items-start mb-4">

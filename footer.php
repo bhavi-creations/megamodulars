@@ -60,7 +60,7 @@
                         </li>
                         <li>
                             <i class="fa-solid fa-phone"></i>
-                            <div>+91 99664 71714</div>
+                            <div>+91 9688887888</div>
                         </li>
                         <li>
                             <i class="fa-regular fa-envelope"></i>

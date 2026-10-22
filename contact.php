@@ -84,11 +84,11 @@
                         <span>OR</span>
                     </div>
 
-                    <a href="https://wa.me/919966471714" target="_blank" class="btn-whatsapp">
+                    <a href="https://wa.me/919688887888" target="_blank" class="btn-whatsapp">
                         <i class="fa-brands fa-whatsapp fs-5"></i> CHAT ON WHATSAPP
                     </a>
 
-                    <span class="phone-footer">+91 99664 71714</span>
+                    <span class="phone-footer">+91 9688887888</span>
 
                 </div>
 
@@ -127,7 +127,7 @@
                                         <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
                                         <div>
                                             <h6 class="info-title">Call Us</h6>
-                                            <p class="info-text">+91 99664 71714</p>
+                                            <p class="info-text">+91 9688887888</p>
                                         </div>
                                     </div>
                                 </div>

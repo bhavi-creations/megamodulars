@@ -73,9 +73,9 @@
 
                     <!-- Phone Button -->
                     <div class="mt-3 mt-lg-0">
-                        <a href="tel:+919966471714" class="btn-phone">
+                        <a href="tel:+919688887888" class="btn-phone">
                             <i class="fa-solid fa-phone"></i>
-                            <span>+91 99664 71714</span>
+                            <span>+91 9688887888</span>
                         </a>
                     </div>
 

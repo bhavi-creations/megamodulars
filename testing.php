@@ -185,7 +185,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     "<td class='pdf-logo-cell'><img src='data:image/jpeg;base64,{$logo_data}' alt='Mega Modular Industries'></td>" .
                     "<td class='pdf-contact-cell'><strong>MEGA MODULAR INDUSTRIES</strong><br>" .
                     "Plot no - 1, APIIC PHASE II,<br>AUTONAGAR, SARPAVARAM, KAKINADA, 533005<br>" .
-                    "Phone: +91 99664 71714<br>Email: info@megamodular.com</td>" .
+                    "Phone: +91 9688887888<br>Email: info@megamodular.com</td>" .
                     "</tr></table>";
                 $client_pdf = buildQuotationPdf(str_replace($email_header, $pdf_header, $email_body));
                 $admin_pdf = buildQuotationPdf(str_replace($email_header, $pdf_header, $admin_email_body));

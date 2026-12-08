@@ -1,10 +1,9 @@
 <?php
-use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
 $autoloadPath = __DIR__ . '/vendor/autoload.php';
 if (file_exists($autoloadPath)) {
-    require $autoloadPath;
+    require_once __DIR__ . '/send-mailer.php';
 } else {
     header('Location: get-quotation.php?mail=error&msg=' . urlencode('PHPMailer is not installed. Please add vendor/autoload.php.'));
     exit;
@@ -31,19 +30,9 @@ if ($name === '' || $phone === '' || $city === '') {
     exit;
 }
 
-$mail = new PHPMailer(true);
-
 try {
-    $mail->isSMTP();
-    $mail->Host = 'smtp.gmail.com';
-    $mail->SMTPAuth = true;
-    $mail->Username = 'reach.mmi26@gmail.com';
-    $mail->Password = 'mgneazkirvkjdhoj ';
-    $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-    $mail->Port = 587;
-
-    $mail->setFrom('reach.mmi26@gmail.com', 'Mega Modular Industries');
-    $mail->addAddress('reach.mmi26@gmail.com', 'Mega Modular Industries');
+    $mail = createQuotationMailer('Mega Modular Industries');
+    $mail->addAddress($mail->Username, 'Mega Modular Industries');
     if ($email !== '') {
         $mail->addReplyTo($email, $name);
     }
@@ -68,6 +57,7 @@ try {
     header('Location: get-quotation.php?mail=success');
     exit;
 } catch (Exception $e) {
-    header('Location: get-quotation.php?mail=error&msg=' . urlencode($mail->ErrorInfo));
+    error_log('Quotation request email failed: ' . $e->getMessage());
+    header('Location: get-quotation.php?mail=error&msg=' . urlencode('The quotation request could not be sent.'));
     exit;
 }

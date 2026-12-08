@@ -3,7 +3,6 @@
 session_start();
 $mailStatus = $_GET['mail'] ?? null;
 $mailMsg = $_GET['msg'] ?? '';
-include 'header.php';
 
 
 
@@ -186,8 +185,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Send the quotation to both the client and the configured mail recipient.
         $admin_email_body = preg_replace('/<!-- CLIENT_ONLY_START -->.*?<!-- CLIENT_ONLY_END -->/s', '', $email_body);
-        $clientMail = false;
-        $adminMail = false;
+        $quotationMailsSent = false;
         $pdf_failed = false;
         try {
             // Build both attachments before sending either email.
@@ -195,14 +193,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $admin_pdf = buildQuotationPdf($admin_email_body);
             $client_body = "<p>Dear <strong>{$safe_name}</strong>,</p><p>Your quotation details are attached as a PDF. Our team will contact you to confirm your appointment.</p><p>Thank you,<br>Mega Modulars</p>";
             $admin_body = "<p>A new quotation request from <strong>{$safe_name}</strong> is attached as a PDF.</p>";
-            $clientMail = dispatchQuotationMail($email, $full_name, "Appointment Request Confirmation - Mega Modulars", $client_body, $client_pdf);
-            $adminMail = dispatchQuotationMail($admin_email, "Admin", "New Quotation Received - " . $full_name, $admin_body, $admin_pdf);
+            $quotationMailsSent = dispatchQuotationMails([
+                [$email, $full_name, "Appointment Request Confirmation - Mega Modulars", $client_body, $client_pdf],
+                [$admin_email, "Admin", "New Quotation Received - " . $full_name, $admin_body, $admin_pdf],
+            ]);
         } catch (\Throwable $e) {
             $pdf_failed = true;
             error_log('Quotation PDF generation failed: ' . $e->getMessage());
         }
 
-        if ($clientMail && $adminMail) {
+        if ($quotationMailsSent) {
             $show_success_modal = true;
             $_SESSION['quotation_submitted'] = true;
             $message_status = "<div class='alert alert-success alert-dismissible fade show' role='alert'>
@@ -225,6 +225,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $show_success_modal) {
     header('Location: testing.php');
     exit;
 }
+include 'header.php';
 ?>
 
 <!DOCTYPE html>

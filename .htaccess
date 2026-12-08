@@ -1,0 +1,3 @@
+<Files "smtp.local.php">
+    Require all denied
+</Files>
